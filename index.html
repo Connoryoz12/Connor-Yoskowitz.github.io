@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name — role, projects, experience, and contact information." />
+  <meta name="author" content="Your Name" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Your Name — Portfolio" />
+  <meta property="og:description" content="Projects, experience, and contact information." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://YOUR_GITHUB_USERNAME.github.io/" />
+  <meta property="og:image" content="https://YOUR_GITHUB_USERNAME.github.io/assets/og-image.png" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Your Name — Portfolio" />
+  <meta name="twitter:description" content="Projects, experience, and contact information." />
+  <meta name="twitter:image" content="https://YOUR_GITHUB_USERNAME.github.io/assets/og-image.png" />
+
+  <link rel="icon" href="/assets/favicon.ico" />
+
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --surface: #121318;
+      --text: #e6e6e6;
+      --muted: #a0a0a8;
+      --primary: #6ee7b7; /* mint */
+      --accent: #60a5fa;  /* blue */
+      --ring: rgba(110, 231, 183, 0.4);
+      --card: #151720;
+      --border: #232534;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text); background: var(--bg);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1100px, 92%); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(8px);
+      background: color-mix(in oklab, var(--bg) 85%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .3px; }
+    .brand .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--primary); box-shadow: 0 0 0 6px var(--ring); }
+    .links { display: flex; gap: 18px; }
+    .links a { color: var(--text); opacity: .85; }
+    .links a.active, .links a:hover { opacity: 1; }
+
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: var(--shadow); text-decoration: none; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(180deg, var(--primary), #4ade80); color: #03160f; border-color: transparent; }
+
+    .hero { padding: 64px 0 32px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; align-items: center; }
+    .hero h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin: 6px 0 12px; }
+    .hero p.lead { color: var(--muted); max-width: 60ch; }
+    .hero .cta { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .avatar { justify-self: end; width: 180px; height: 180px; border-radius: 22px; object-fit: cover; border: 1px solid var(--border); box-shadow: var(--shadow); }
+
+    section { padding: 40px 0; }
+    h2 { font-size: 22px; letter-spacing: .2px; margin: 0 0 14px; }
+    .kicker { color: var(--muted); font-size: 14px; letter-spacing: .3px; text-transform: uppercase; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { grid-column: span 12; background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; box-shadow: var(--shadow); }
+
+    /* Projects */
+    .project { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; align-items: center; }
+    .project img { width: 100%; border-radius: 12px; border: 1px solid var(--border); }
+    .tags { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 12px; }
+    .tag { font-size: 12px; padding: 6px 8px; border-radius: 999px; border: 1px solid var(--border); background: #0e1016; color: var(--muted); }
+
+    /* Skills */
+    .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+    .chip { padding: 8px 10px; border-radius: 999px; background: #0f1220; border: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+
+    /* Experience */
+    .timeline { display: grid; gap: 12px; }
+    .item { display: grid; grid-template-columns: 1fr 5fr; gap: 16px; }
+    .item .when { color: var(--muted); font-size: 14px; }
+    .item .role { font-weight: 600; }
+
+    /* Footer */
+    footer { padding: 32px 0 50px; color: var(--muted); border-top: 1px solid var(--border); }
+    .socials { display: flex; gap: 12px; }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; }
+      .avatar { justify-self: start; }
+      .project { grid-template-columns: 1fr; }
+      .item { grid-template-columns: 1fr; }
+    }
+
+    /* Light mode (toggleable) */
+    .light { --bg: #f8fafc; --surface:#ffffff; --text:#0b1220; --muted:#4b5563; --primary:#0ea5e9; --accent:#2563eb; --card:#ffffff; --border:#e5e7eb; --ring: rgba(14,165,233,.25); --shadow: 0 6px 18px rgba(0,0,0,.08); }
+  </style>
+</head>
+<body>
+  <script>
+    // Theme from localStorage before paint
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light') document.documentElement.classList.add('light');
+  </script>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand"><span class="dot"></span><span>Your Name</span></div>
+        <div class="links">
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+          <button class="btn" id="themeBtn" aria-label="Toggle theme">🌓</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div>
+        <span class="kicker">Hello, I'm</span>
+        <h1>Your Name — <span style="color:var(--primary)">Your Role</span></h1>
+        <p class="lead">Short, punchy summary (2–3 lines) that highlights your focus, impact, and the problems you like to solve. Mention key technologies and any industry/domain specialty.</p>
+        <div class="cta">
+          <a class="btn primary" href="/assets/YourName_Resume.pdf" download>⬇️ Download Résumé</a>
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn" href="mailto:you@example.com">✉️ Email</a>
+        </div>
+      </div>
+      <img class="avatar" src="/assets/avatar.jpg" alt="Portrait of Your Name" />
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <div class="card-grid">
+        <article class="card project">
+          <img src="/assets/project1.png" alt="Screenshot of Project One" />
+          <div>
+            <h3>Project One — concise value prop</h3>
+            <p>One-liner explaining what it does and why it matters. Add a concrete outcome/metric if possible.</p>
+            <div class="tags">
+              <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="https://github.com/YOUR_GITHUB_USERNAME/project-one" target="_blank">Code</a>
+              <a class="btn" href="https://project-one.demo" target="_blank">Live Demo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project">
+          <img src="/assets/project2.png" alt="Screenshot of Project Two" />
+          <div>
+            <h3>Project Two — clear outcome</h3>
+            <p>Brief description with the problem, approach, and result. Mention any performance or usability gains.</p>
+            <div class="tags">
+              <span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Docker</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="https://github.com/YOUR_GITHUB_USERNAME/project-two" target="_blank">Code</a>
+              <a class="btn" href="https://project-two.demo" target="_blank">Live Demo</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card project">
+          <img src="/assets/project3.png" alt="Screenshot of Project Three" />
+          <div>
+            <h3>Project Three — impact metric</h3>
+            <p>Summarize the challenge and your contribution. Call out a data point (e.g., 35% faster builds).</p>
+            <div class="tags">
+              <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vite</span>
+            </div>
+            <div class="cta">
+              <a class="btn" href="https://github.com/YOUR_GITHUB_USERNAME/project-three" target="_blank">Code</a>
+              <a class="btn" href="https://project-three.demo" target="_blank">Live Demo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="card">
+        <div class="timeline">
+          <div class="item">
+            <div class="when">2023 — Present</div>
+            <div>
+              <div class="role">Job Title · Company</div>
+              <div class="muted">Location (Remote/On-site)</div>
+              <ul>
+                <li>Lead with outcomes: e.g., "Reduced incident response time by 42% by building X".</li>
+                <li>Use action verbs and quantify: designed, automated, deployed, improved, saved.</li>
+                <li>Stack/tools: Splunk, AWS, Terraform, Python, etc.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="item">
+            <div class="when">2021 — 2023</div>
+            <div>
+              <div class="role">Previous Title · Company</div>
+              <ul>
+                <li>Example: "Hardened CI/CD pipeline, cutting supply-chain risk; achieved SLSA L2."</li>
+                <li>Built <em>N</em> internal tools adopted by <em>N</em> teams.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="card">
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Linux</span>
+          <span class="chip">Git & GitHub</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Kubernetes</span>
+          <span class="chip">AWS</span>
+          <span class="chip">SQL</span>
+          <span class="chip">Security Engineering</span>
+          <span class="chip">Incident Response</span>
+          <span class="chip">Threat Hunting</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WRITING -->
+    <section id="writing">
+      <h2>Writing</h2>
+      <div class="card">
+        <ul>
+          <li><a href="https://medium.com/@YOUR_HANDLE/post-1" target="_blank">How I built X and saved Y hours/week</a></li>
+          <li><a href="https://dev.to/YOUR_HANDLE/post-2" target="_blank">Detecting Z at scale with ABC</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+        <div>
+          <p>Open to roles, freelance, and collaborations. The fastest way to reach me is email.</p>
+          <div class="cta">
+            <a class="btn primary" href="mailto:you@example.com">Say hi</a>
+            <a class="btn" href="/assets/YourName_Resume.pdf" download>Download Résumé</a>
+          </div>
+        </div>
+        <div class="socials">
+          <a href="https://github.com/YOUR_GITHUB_USERNAME" aria-label="GitHub" target="_blank">🐙</a>
+          <a href="https://www.linkedin.com/in/YOUR_LINKEDIN/" aria-label="LinkedIn" target="_blank">in</a>
+          <a href="https://twitter.com/YOUR_TWITTER" aria-label="Twitter" target="_blank">𝕏</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+      <small>© <span id="year"></span> Your Name. All rights reserved.</small>
+      <small><a href="#home">Back to top ↑</a></small>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle logic
+    const btn = document.getElementById('themeBtn');
+    btn?.addEventListener('click', () => {
+      const isLight = document.documentElement.classList.toggle('light');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Schema.org Person -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Your Name",
+    "url": "https://YOUR_GITHUB_USERNAME.github.io/",
+    "image": "https://YOUR_GITHUB_USERNAME.github.io/assets/avatar.jpg",
+    "jobTitle": "Your Role",
+    "sameAs": [
+      "https://github.com/YOUR_GITHUB_USERNAME",
+      "https://www.linkedin.com/in/YOUR_LINKEDIN/"
+    ]
+  }
+  </script>
+</body>
+</html>
